@@ -1,0 +1,27 @@
+name: CodeVelo Accessibility Regression Audit
+description: Run axe-core audits with baselines, budgets, and expiring exceptions.
+inputs:
+  config:
+    description: Path to the audit configuration.
+    required: true
+    default: accessibility-regression-audit.yaml
+  baseline:
+    description: Optional prior JSON report.
+    required: false
+  output:
+    description: Report output directory.
+    required: false
+    default: reports
+runs:
+  using: docker
+  image: Dockerfile
+  args:
+    - --config
+    - ${{ github.workspace }}/${{ inputs.config }}
+    - --baseline
+    - ${{ inputs.baseline }}
+    - --output
+    - ${{ github.workspace }}/${{ inputs.output }}
+branding:
+  icon: eye
+  color: purple

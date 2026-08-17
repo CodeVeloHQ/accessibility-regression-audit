@@ -1,0 +1,45 @@
+{
+  "name": "@codevelo/accessibility-regression-audit",
+  "version": "0.1.0",
+  "description": "Baseline-driven axe-core accessibility audits with expiring exceptions.",
+  "type": "module",
+  "bin": {
+    "accessibility-regression-audit": "src/cli.js"
+  },
+  "scripts": {
+    "audit": "node src/cli.js",
+    "test": "node --test",
+    "check": "node --check src/cli.js && node --check src/config.js && node --check src/browser.js && node --check src/evaluate.js && node --check src/report.js && node --test"
+  },
+  "engines": {
+    "node": ">=22.19"
+  },
+  "keywords": [
+    "accessibility",
+    "axe-core",
+    "wcag",
+    "regression-testing",
+    "a11y"
+  ],
+  "license": "MIT",
+  "author": "CodeVelo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodeVeloHQ/accessibility-regression-audit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CodeVeloHQ/accessibility-regression-audit/issues"
+  },
+  "homepage": "https://github.com/CodeVeloHQ/accessibility-regression-audit#readme",
+  "files": [
+    "src",
+    "schema",
+    "config.example.yaml"
+  ],
+  "dependencies": {
+    "axe-core": "4.10.3",
+    "chrome-launcher": "1.2.1",
+    "puppeteer-core": "25.7.0",
+    "yaml": "2.9.0"
+  }
+}

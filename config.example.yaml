@@ -1,0 +1,34 @@
+version: 1
+
+pages:
+  - name: Example homepage
+    url: https://example.com/
+
+standards:
+  - wcag2a
+  - wcag2aa
+  - wcag21aa
+  - wcag22aa
+
+budgets:
+  maximum_violations: 0
+  maximum_critical: 0
+
+name_snapshots:
+  - "header a"
+  - "main button"
+
+exceptions:
+  - rule: color-contrast
+    target: ".legacy-banner"
+    expires: 2026-12-31
+    reason: Legacy banner scheduled for replacement
+
+settings:
+  output_directory: reports
+  timeout_ms: 15000
+  settle_time_ms: 500
+  chrome_flags:
+    - --headless
+    - --no-sandbox
+    - --disable-dev-shm-usage
